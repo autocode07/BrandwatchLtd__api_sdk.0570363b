@@ -156,7 +156,7 @@ class BWUser:
         if "language" not in kwargs:
             kwargs["language"] = ["en"]
 
-        valid_search = self.request(verb=requests.get, address="query-validation/searchwithin", params=kwargs)
+        valid_search = self.request(verb=requests.get, address="rule-validation", params=kwargs)
 
     def request(self, verb, address, params={}, data={}):
         """
