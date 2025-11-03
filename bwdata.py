@@ -699,9 +699,8 @@ class BWData:
         Returns:
             A list of tweets with author, location, and other metadata, each tweet having a dictionary representation of their respective tweet data
         """
-
-        params = self._fill_params(name, startDate, kwargs)
-        return self.project.get(endpoint="data/mentions/tweets", params=params)["results"]
+        """TODO: Implement this function"""
+        pass
         
     def get_tw_analytics(self, name=None, startDate=None, **kwargs):
         """

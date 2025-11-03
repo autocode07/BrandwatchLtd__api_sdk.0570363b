@@ -96,16 +96,17 @@ class BWUser:
             token_file.write("\n".join(["\t".join(item) for item in user_tokens.items()]))
 
     def _read_auth_file(self, token_path):
+        """TODO: Implement this function"""
         user_tokens = {}
-        if os.path.isfile(token_path):
-            with open(token_path) as token_file:
+        if os.path.exists(token_path):
+            with open(token_path, "r") as token_file:
                 for line in token_file:
-                    try:
-                        user, token = line.split()
-                    except ValueError:
-                        pass
-
-                    user_tokens[user.lower()] = token
+                    line = line.strip()
+                    if line:
+                        parts = line.split("\t")
+                        if len(parts) == 2:
+                            username, token = parts
+                            user_tokens[username] = token
         return user_tokens
 
     def get_projects(self):
