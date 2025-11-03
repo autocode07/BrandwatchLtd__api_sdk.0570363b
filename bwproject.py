@@ -218,6 +218,47 @@ class BWProject(BWUser):
         project_id:         Brandwatch project id.
         project_address:    Path to append to the Brandwatch API url to make any project level calls.
     """
+
+    def delete(self, endpoint, params={}):
+        """
+        Makes a project level DELETE request
+
+        Args:
+            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
+            params:     Additional parameters.
+
+        Returns:
+            Server's response to the HTTP request.
+        """
+        return self.request(verb=requests.delete, address=self.project_address + endpoint, params=params)
+
+    def post(self, endpoint, params={}, data={}):
+        """
+        Makes a project level POST request
+
+        Args:
+            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
+            params:     Additional parameters.
+            data:       Additional data.
+
+        Returns:
+            Server's response to the HTTP request.
+        """
+        return self.request(verb=requests.post, address=self.project_address + endpoint, params=params, data=data)
+
+    def patch(self, endpoint, params={}, data={}):
+        """
+        Makes a project level PATCH request
+
+        Args:
+            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
+            params:     Additional parameters.
+            data:       Additional data.
+
+        Returns:
+            Server's response to the HTTP request.
+        """
+        return self.request(verb=requests.patch, address=self.project_address + endpoint, params=params, data=data)
     def __init__(self, project, token=None, token_path="tokens.txt", username=None, password=None, grant_type="api-password", client_id="brandwatch-api-client", apiurl="https://api.brandwatch.com/"):
         """
         Creates a BWProject object - inheriting directly from the BWUser class.
@@ -234,6 +275,19 @@ class BWProject(BWUser):
         self.project_id = -1
         self.project_address = ""
         self.get_project(project)
+
+    def get(self, endpoint, params={}):
+        """
+        Makes a project level GET request
+
+        Args:
+            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
+            params:     Additional parameters.
+
+        Returns:
+            Server's response to the HTTP request.
+        """
+        return self.request(verb=requests.get, address=self.project_address + endpoint, params=params)
 
     def get_project(self, project):
         """
@@ -269,46 +323,6 @@ class BWProject(BWUser):
         if not project_found:
             raise KeyError("Project " + project + " not found")
 
-    def get(self, endpoint, params={}):
-        """
-        Makes a project level GET request
-
-        Args:
-            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
-            params:     Additional parameters.
-
-        Returns:
-            Server's response to the HTTP request.
-        """
-        return self.request(verb=requests.get, address=self.project_address + endpoint, params=params)
-
-    def delete(self, endpoint, params={}):
-        """
-        Makes a project level DELETE request
-
-        Args:
-            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
-            params:     Additional parameters.
-
-        Returns:
-            Server's response to the HTTP request.
-        """
-        return self.request(verb=requests.delete, address=self.project_address + endpoint, params=params)
-
-    def post(self, endpoint, params={}, data={}):
-        """
-        Makes a project level POST request
-
-        Args:
-            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
-            params:     Additional parameters.
-            data:       Additional data.
-
-        Returns:
-            Server's response to the HTTP request.
-        """
-        return self.request(verb=requests.post, address=self.project_address + endpoint, params=params, data=data)
-
     def put(self, endpoint, params={}, data={}):
         """
         Makes a project level PUT request
@@ -322,17 +336,3 @@ class BWProject(BWUser):
             Server's response to the HTTP request.
         """
         return self.request(verb=requests.put, address=self.project_address + endpoint, params=params, data=data)
-
-    def patch(self, endpoint, params={}, data={}):
-        """
-        Makes a project level PATCH request
-
-        Args:
-            endpoint:   Path to append to the Brandwatch project API url. Warning: project information is already included so you don't have to re-append that bit.
-            params:     Additional parameters.
-            data:       Additional data.
-
-        Returns:
-            Server's response to the HTTP request.
-        """
-        return self.request(verb=requests.patch, address=self.project_address + endpoint, params=params, data=data)
